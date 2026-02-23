@@ -1,53 +1,78 @@
-# Decentralized On-Chain Governance Platform
+# On-Chain Governance DApp
 
-A full-stack governance DApp built with Hardhat (Solidity) and Next.js, featuring both Standard (1T1V) and Quadratic Voting mechanisms.
+This repository contains a full-stack decentralized governance application built using **Hardhat (Solidity)** and **Next.js**.
+The platform demonstrates on-chain decision-making using both **linear (1 Token = 1 Vote)** and **quadratic voting** models.
 
-## Project Structure
-- `/contracts`: Smart contracts (`GovernanceToken.sol`, `MyGovernor.sol`).
-- `/frontend`: Next.js DApp with Tailwind CSS.
-- `/scripts`: Deployment scripts.
-- `/test`: Unit tests.
+---
 
-## Features
-- **ERC-20 + Votes**: Token with built-in delegation and snapshotting.
-- **Dual Voting Logic**:
-  - **Standard**: 1 Token = 1 Vote.
-  - **Quadratic**: Cost = (Votes)².
-- **Frontend Dashboard**:
-  - Wallet Connection.
-  - Create Proposals (Select Voting Type).
-  - Live Proposal Status & Voting Interface.
+## Repository Layout
 
-## Prerequisites
-- Docker & Docker Compose
-- *OR* Node.js v18+ (if running locally)
+* **`contracts/`** – Solidity smart contracts including `GovernanceToken.sol` and the Governor implementation
+* **`frontend/`** – Next.js frontend with Tailwind CSS styling
+* **`scripts/`** – Deployment and setup scripts
+* **`test/`** – Smart contract unit tests
 
-## Quick Start (Docker)
-The easiest way to run the project is using Docker, as it handles all dependencies.
+---
+
+## Core Functionality
+
+* **Governance Token**
+  * ERC-20 token extended with voting, delegation, and snapshot support
+
+* **Multiple Voting Models**
+  * **Standard Voting**: Voting weight is proportional to token balance
+  * **Quadratic Voting**: Voting influence grows sub-linearly with token commitment
+
+* **Web Interface**
+  * Wallet connection
+  * Proposal creation with selectable voting type
+  * Real-time proposal status and voting actions
+
+---
+
+## Requirements
+
+* Docker and Docker Compose  
+  **OR**
+* Node.js v18 or higher for manual execution
+
+---
+
+## Running with Docker (Recommended)
+
+The project is fully containerized and can be started with a single command:
 
 ```bash
 docker-compose up --build
-```
-- **Frontend**: http://localhost:3000
-- **Hardhat Node**: http://localhost:8545
+````
 
-## Local Development (Manual)
-If you prefer running locally or encounter Docker issues:
+Once running:
 
-### 1. Backend
+* Frontend available at **[http://localhost:3000](http://localhost:3000)**
+* Local blockchain node at **[http://localhost:8545](http://localhost:8545)**
+
+---
+
+## Manual Setup (Without Docker)
+
+### Backend Setup
+
 ```bash
-# Install dependencies
 npm install
-
-# Run local node
 npx hardhat node
+```
 
-# Deploy contracts (in a separate terminal)
+In a new terminal, deploy the contracts:
+
+```bash
 npx hardhat run scripts/deploy.js --network localhost
 ```
 
-### 2. Frontend
-Update `frontend/config.ts` with the deployed contract addresses.
+---
+
+### Frontend Setup
+
+After deployment, update the contract addresses in `frontend/config.ts`.
 
 ```bash
 cd frontend
@@ -55,6 +80,18 @@ npm install
 npm run dev
 ```
 
-## Troubleshooting
-- **npm install errors**: Ensure you have C++ build tools installed (for Hardhat dependencies).
-- **Docker connection**: Ensure Docker Desktop is running.
+---
+
+## Common Issues
+
+* **Dependency build failures**: Verify that required system build tools are installed
+* **Docker not responding**: Ensure Docker Desktop is running before executing the command
+
+---
+
+## Summary
+
+This project showcases a practical implementation of decentralized governance using modern Web3 tools.
+By combining ERC-20 based voting, snapshot mechanisms, and both standard and quadratic voting models, it demonstrates how transparent and fair on-chain decision-making systems can be designed and deployed efficiently.
+
+
